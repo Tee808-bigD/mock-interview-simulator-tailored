@@ -1,0 +1,1179 @@
+{
+  "tracks": [
+    {
+      "slug": "software-engineering",
+      "name": "Software Engineering Expertise",
+      "questions": [
+        {
+          "difficulty": "Intermediate",
+          "q": "Describe how you design an effective code review process that balances velocity with architectural quality?",
+          "modelAnswer": "We keep pull requests small and focused—typically under 400 lines—so reviewers can evaluate logic deeply. Automated linting, formatting, type checks, and unit tests run in CI before human review, plus a lightweight checklist covering security, ownership boundaries, and observability. We assign clear code owners, respond within one business day, separate blocking correctness issues from non-blocking style nits, and rotate reviewers to spread architectural context across the team.",
+          "sample": "We keep pull requests small and focused, automate linting and unit tests in CI, use a lightweight checklist for security and architectural boundaries, and emphasize constructive feedback and shared ownership.",
+          "verifiedPoints": [
+            {
+              "label": "Small, focused PRs",
+              "terms": [
+                "small pull request",
+                "small pr",
+                "focused",
+                "400 lines",
+                "scope"
+              ]
+            },
+            {
+              "label": "CI automation (lint/test)",
+              "terms": [
+                "ci",
+                "automate",
+                "lint",
+                "unit test",
+                "static analysis"
+              ]
+            },
+            {
+              "label": "Architecture & security checklist",
+              "terms": [
+                "checklist",
+                "security",
+                "architecture",
+                "boundaries"
+              ]
+            },
+            {
+              "label": "Clear ownership & SLAs",
+              "terms": [
+                "owner",
+                "ownership",
+                "sla",
+                "turnaround",
+                "assign"
+              ]
+            },
+            {
+              "label": "Blocking vs non-blocking feedback",
+              "terms": [
+                "feedback",
+                "nit",
+                "blocking",
+                "constructive",
+                "separate"
+              ]
+            },
+            {
+              "label": "Shared context / rotation",
+              "terms": [
+                "rotate",
+                "shared context",
+                "mentor",
+                "knowledge"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "q": "How do you handle a critical production incident when telemetry shows elevated error rates and latency?",
+          "modelAnswer": "First, prioritize mitigation over root-cause analysis: roll back the recent deploy or disable the feature flag while declaring an incident channel with a clear incident commander. Use dashboards, distributed traces, and structured logs to localize whether the fault is saturation, a bad config, or a downstream dependency. After restoring service within SLO, conduct a blameless postmortem, add regression tests or alerts, and track action items to closure.",
+          "sample": "First mitigate customer impact via rollback or feature flags, establish an incident channel with clear roles, inspect traces and dashboards, then run a blameless postmortem with automated regression tests.",
+          "verifiedPoints": [
+            {
+              "label": "Mitigate first (rollback / feature flag)",
+              "terms": [
+                "rollback",
+                "mitigate",
+                "feature flag",
+                "revert",
+                "disable"
+              ]
+            },
+            {
+              "label": "Incident command & roles",
+              "terms": [
+                "incident commander",
+                "incident channel",
+                "roles",
+                "on-call",
+                "declare"
+              ]
+            },
+            {
+              "label": "Telemetry: traces, metrics, logs",
+              "terms": [
+                "trace",
+                "telemetry",
+                "dashboard",
+                "metrics",
+                "logs",
+                "latency"
+              ]
+            },
+            {
+              "label": "Isolate saturation or dependency",
+              "terms": [
+                "dependency",
+                "saturation",
+                "downstream",
+                "config",
+                "bottleneck"
+              ]
+            },
+            {
+              "label": "Blameless postmortem",
+              "terms": [
+                "postmortem",
+                "post-mortem",
+                "blameless",
+                "rca",
+                "root cause"
+              ]
+            },
+            {
+              "label": "Follow-up actions / regression tests",
+              "terms": [
+                "action item",
+                "regression",
+                "alert",
+                "slo",
+                "follow-up"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you evaluate and pay down technical debt without stalling product delivery?",
+          "modelAnswer": "I make technical debt visible and quantified by tracking coupling, change failure rate, and defect hotspots, then tie repayment directly to roadmap initiatives rather than treating it as a separate backlog. We reserve a steady capacity slice—often 15 to 20 percent—for refactoring and reliability improvements, and we define clear exit criteria and metrics so stakeholders see the velocity and stability payoff over time.",
+          "sample": "Quantify debt by coupling and defect hotspots, tie refactoring to roadmap initiatives, allocate a steady percentage of sprint capacity, and track reliability improvements over time.",
+          "verifiedPoints": [
+            {
+              "label": "Quantify debt / hotspots",
+              "terms": [
+                "quantify",
+                "hotspot",
+                "coupling",
+                "measure",
+                "defect"
+              ]
+            },
+            {
+              "label": "Tie to roadmap / product",
+              "terms": [
+                "roadmap",
+                "product",
+                "business",
+                "initiative"
+              ]
+            },
+            {
+              "label": "Dedicated capacity slice",
+              "terms": [
+                "capacity",
+                "percentage",
+                "sprint",
+                "budget",
+                "20 percent",
+                "15 percent"
+              ]
+            },
+            {
+              "label": "Incremental refactoring",
+              "terms": [
+                "refactor",
+                "incremental",
+                "strangler",
+                "boy scout"
+              ]
+            },
+            {
+              "label": "Track stability / reliability metrics",
+              "terms": [
+                "reliability",
+                "metric",
+                "velocity",
+                "failure rate",
+                "track"
+              ]
+            },
+            {
+              "label": "Stakeholder alignment",
+              "terms": [
+                "stakeholder",
+                "transparent",
+                "exit criteria",
+                "alignment"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "q": "How do you design a scalable CI/CD and release strategy for a high-traffic service?",
+          "modelAnswer": "We use trunk-based development with short-lived branches, fast unit and contract tests on every commit, and parallelized integration tests in ephemeral environments. Artifacts are immutable and signed. Deployment uses progressive delivery—canary releases or blue-green with automated SLO guardrails and feature flags—so we can halt or roll back automatically when error budgets or latency thresholds are breached.",
+          "sample": "Use trunk-based development, fast unit and contract tests, ephemeral preview environments, immutable signed artifacts, canary or blue-green rollout guarded by SLOs, and feature flags for instant rollback.",
+          "verifiedPoints": [
+            {
+              "label": "Trunk-based / short branches",
+              "terms": [
+                "trunk",
+                "short-lived",
+                "branch",
+                "merge queue"
+              ]
+            },
+            {
+              "label": "Fast unit + contract tests",
+              "terms": [
+                "unit",
+                "contract",
+                "integration",
+                "parallel"
+              ]
+            },
+            {
+              "label": "Immutable / signed artifacts",
+              "terms": [
+                "immutable",
+                "artifact",
+                "signed",
+                "reproducible"
+              ]
+            },
+            {
+              "label": "Progressive delivery (canary/blue-green)",
+              "terms": [
+                "canary",
+                "blue-green",
+                "blue green",
+                "progressive",
+                "ring"
+              ]
+            },
+            {
+              "label": "SLO guardrails & auto-rollback",
+              "terms": [
+                "slo",
+                "guardrail",
+                "rollback",
+                "error budget",
+                "threshold"
+              ]
+            },
+            {
+              "label": "Feature flags",
+              "terms": [
+                "feature flag",
+                "toggle",
+                "decouple deploy"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you ensure security and observability in a microservices architecture?",
+          "modelAnswer": "For security, we apply zero-trust service identity with mutual TLS, short-lived credentials, least-privilege IAM, dependency scanning in CI, and input validation at boundaries. For observability, every request carries a correlation trace ID across services, emitting structured logs, RED/USE metrics, and traces. We define SLIs and SLOs per service and alert on symptoms like error budget burn rather than raw CPU spikes.",
+          "sample": "Apply zero-trust mTLS and short-lived credentials, scan dependencies in CI, propagate correlation trace IDs across services, emit structured logs and RED metrics, and alert on SLO error budget burn.",
+          "verifiedPoints": [
+            {
+              "label": "Zero-trust / mTLS identity",
+              "terms": [
+                "zero-trust",
+                "zero trust",
+                "mtls",
+                "service identity",
+                "least privilege"
+              ]
+            },
+            {
+              "label": "Short-lived creds & scanning",
+              "terms": [
+                "short-lived",
+                "credential",
+                "dependency scan",
+                "vulnerability",
+                "sast"
+              ]
+            },
+            {
+              "label": "Distributed tracing / correlation ID",
+              "terms": [
+                "trace",
+                "correlation",
+                "request id",
+                "propagate"
+              ]
+            },
+            {
+              "label": "Structured logs & RED/USE metrics",
+              "terms": [
+                "structured log",
+                "red",
+                "use",
+                "metrics",
+                "latency",
+                "error rate"
+              ]
+            },
+            {
+              "label": "SLIs / SLOs / error budgets",
+              "terms": [
+                "sli",
+                "slo",
+                "error budget",
+                "burn rate"
+              ]
+            },
+            {
+              "label": "Symptom-based alerting",
+              "terms": [
+                "alert",
+                "symptom",
+                "paging",
+                "noise"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you mentor engineers and raise the overall engineering bar on a team?",
+          "modelAnswer": "I pair with engineers on design docs and complex pull requests, give specific actionable feedback quickly, and create safe opportunities to present RFCs or lead incident reviews. We codify standards in lightweight playbooks and automated linters so quality is enforced by tooling rather than individual heroics, and I track growth through concrete goals and retrospectives.",
+          "sample": "Pair on design docs and complex PRs, give specific actionable feedback, encourage engineers to lead RFCs and incident reviews, codify standards in playbooks and linters, and track growth with clear goals.",
+          "verifiedPoints": [
+            {
+              "label": "Pairing & design reviews",
+              "terms": [
+                "pair",
+                "design doc",
+                "rfc",
+                "review"
+              ]
+            },
+            {
+              "label": "Actionable timely feedback",
+              "terms": [
+                "feedback",
+                "specific",
+                "actionable",
+                "timely"
+              ]
+            },
+            {
+              "label": "Psychological safety / ownership",
+              "terms": [
+                "safe",
+                "ownership",
+                "lead",
+                "present",
+                "incident review"
+              ]
+            },
+            {
+              "label": "Playbooks & automated linting",
+              "terms": [
+                "playbook",
+                "standard",
+                "lint",
+                "tooling",
+                "automate"
+              ]
+            },
+            {
+              "label": "Growth goals",
+              "terms": [
+                "growth",
+                "goal",
+                "mentor",
+                "retrospective",
+                "career"
+              ]
+            },
+            {
+              "label": "Knowledge sharing",
+              "terms": [
+                "knowledge",
+                "share",
+                "documentation",
+                "rotation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "domain-systems",
+      "name": "Domain, Systems and Recent Practice",
+      "questions": [
+        {
+          "difficulty": "Advanced",
+          "q": "How would you design a multi-region distributed system for high availability and data consistency?",
+          "modelAnswer": "We partition traffic geographically with latency-based routing and active-active or active-passive regional failover. Data uses quorum-based replication—such as Raft or synchronous replication for critical metadata and async replication for read-heavy data—with idempotent writes and conflict resolution. We define clear consistency boundaries, test network partitions with chaos engineering, and validate RPO and RTO through game days.",
+          "sample": "Use regional failover, quorum-based replication, idempotent writes, clear consistency boundaries, and chaos testing to validate partition tolerance and recovery objectives.",
+          "verifiedPoints": [
+            {
+              "label": "Regional failover / routing",
+              "terms": [
+                "failover",
+                "multi-region",
+                "latency routing",
+                "active-active",
+                "active-passive"
+              ]
+            },
+            {
+              "label": "Quorum / replication strategy",
+              "terms": [
+                "quorum",
+                "raft",
+                "replication",
+                "synchronous",
+                "async"
+              ]
+            },
+            {
+              "label": "Idempotent writes / conflict resolution",
+              "terms": [
+                "idempotent",
+                "conflict",
+                "dedup",
+                "crdt",
+                "last write"
+              ]
+            },
+            {
+              "label": "Consistency boundaries",
+              "terms": [
+                "consistency",
+                "cap",
+                "eventual",
+                "boundary"
+              ]
+            },
+            {
+              "label": "Chaos / partition testing",
+              "terms": [
+                "chaos",
+                "partition",
+                "split-brain",
+                "network"
+              ]
+            },
+            {
+              "label": "RPO / RTO validation",
+              "terms": [
+                "rpo",
+                "rto",
+                "game day",
+                "recovery"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "What trade-offs do you consider when choosing between synchronous RPC and asynchronous event streaming?",
+          "modelAnswer": "Synchronous RPC simplifies request-response flows and immediate consistency but increases temporal coupling and tail-latency amplification during downstream slowdowns. Asynchronous event streaming decouples producers and consumers, absorbs traffic spikes via durable buffers, and enables fan-out, at the cost of eventual consistency, duplicate handling, and higher operational complexity around schema evolution and backpressure.",
+          "sample": "Synchronous calls simplify request-response flows but increase coupling and tail latency; async events decouple services and absorb spikes at the cost of eventual consistency and operational complexity.",
+          "verifiedPoints": [
+            {
+              "label": "Coupling & tail latency",
+              "terms": [
+                "coupling",
+                "tail latency",
+                "synchronous",
+                "blocking"
+              ]
+            },
+            {
+              "label": "Decoupling & spike absorption",
+              "terms": [
+                "decouple",
+                "buffer",
+                "spike",
+                "backpressure",
+                "async"
+              ]
+            },
+            {
+              "label": "Eventual consistency trade-off",
+              "terms": [
+                "eventual consistency",
+                "stale",
+                "consistency"
+              ]
+            },
+            {
+              "label": "Duplicate / idempotency handling",
+              "terms": [
+                "idempotent",
+                "duplicate",
+                "at-least-once",
+                "dedup"
+              ]
+            },
+            {
+              "label": "Schema evolution / ops complexity",
+              "terms": [
+                "schema",
+                "evolution",
+                "operational",
+                "complexity"
+              ]
+            },
+            {
+              "label": "Fan-out / throughput",
+              "terms": [
+                "fan-out",
+                "throughput",
+                "streaming",
+                "kafka",
+                "queue"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "q": "How do you design idempotent APIs and handle retries and backpressure at scale?",
+          "modelAnswer": "Every mutating endpoint accepts an idempotency key stored with a fingerprint and result in a durable store with a TTL, returning the cached response on retries. Clients use exponential backoff with jitter and capped retry budgets. Downstream services apply bounded queues, token-bucket rate limiting, load shedding, and explicit backpressure signals like HTTP 429 with Retry-After rather than unbounded buffering.",
+          "sample": "Accept idempotency keys stored with TTL and cached response, use exponential backoff with jitter, enforce bounded queues, token-bucket rate limits, and load shedding with 429 and Retry-After.",
+          "verifiedPoints": [
+            {
+              "label": "Idempotency key + stored result",
+              "terms": [
+                "idempotency key",
+                "idempotent",
+                "fingerprint",
+                "cached response",
+                "ttl"
+              ]
+            },
+            {
+              "label": "Exponential backoff with jitter",
+              "terms": [
+                "backoff",
+                "jitter",
+                "retry budget",
+                "retry"
+              ]
+            },
+            {
+              "label": "Bounded queues / buffer limits",
+              "terms": [
+                "bounded queue",
+                "buffer",
+                "cap",
+                "limit"
+              ]
+            },
+            {
+              "label": "Rate limiting / token bucket",
+              "terms": [
+                "rate limit",
+                "token bucket",
+                "throttle",
+                "429"
+              ]
+            },
+            {
+              "label": "Load shedding / backpressure",
+              "terms": [
+                "load shed",
+                "backpressure",
+                "retry-after",
+                "shed"
+              ]
+            },
+            {
+              "label": "Durable store for keys",
+              "terms": [
+                "durable",
+                "store",
+                "redis",
+                "database",
+                "persist"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "q": "How do you handle data partitioning, sharding, and hot-key mitigation in high-throughput stores?",
+          "modelAnswer": "We choose a high-cardinality partition key that matches dominant access patterns, monitor per-shard skew, and use consistent hashing or virtual buckets to rebalance smoothly. For hot keys or celebrity tenants, we apply key salting or request coalescing, cache hot reads at the edge, and isolate noisy tenants via cell-based architecture or dedicated shards.",
+          "sample": "Pick a high-cardinality partition key matching access patterns, monitor shard skew, use consistent hashing, salt hot keys, coalesce requests, cache hot reads, and isolate noisy tenants.",
+          "verifiedPoints": [
+            {
+              "label": "High-cardinality partition key",
+              "terms": [
+                "partition key",
+                "high-cardinality",
+                "access pattern",
+                "shard key"
+              ]
+            },
+            {
+              "label": "Consistent hashing / virtual buckets",
+              "terms": [
+                "consistent hashing",
+                "virtual",
+                "rebalance",
+                "bucket"
+              ]
+            },
+            {
+              "label": "Hot-key salting / splitting",
+              "terms": [
+                "salt",
+                "hot key",
+                "hotkey",
+                "split",
+                "celebrity"
+              ]
+            },
+            {
+              "label": "Request coalescing / caching",
+              "terms": [
+                "coalesce",
+                "cache",
+                "edge",
+                "singleflight"
+              ]
+            },
+            {
+              "label": "Tenant isolation / cell architecture",
+              "terms": [
+                "tenant",
+                "noisy",
+                "cell",
+                "isolate",
+                "dedicated"
+              ]
+            },
+            {
+              "label": "Skew monitoring",
+              "terms": [
+                "skew",
+                "monitor",
+                "metric",
+                "balance"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you design a caching strategy and prevent cache invalidation or stampede issues?",
+          "modelAnswer": "We select cache layers based on read-to-write ratio and freshness requirements—local in-process caches, distributed Redis, and CDN edge—using write-through or write-behind where appropriate and TTLs as a safety net. To prevent stampedes, we use request coalescing or mutex locks on misses, probabilistic early expiration, and stale-while-revalidate. Invalidation uses versioned keys or event-driven pub/sub purge.",
+          "sample": "Use layered local, Redis, and CDN caches with TTLs, write-through where needed, request coalescing and mutex locks on misses, probabilistic early expiry, and event-driven pub/sub invalidation.",
+          "verifiedPoints": [
+            {
+              "label": "Layered cache / read-write ratio",
+              "terms": [
+                "layered",
+                "redis",
+                "cdn",
+                "read-to-write",
+                "in-process"
+              ]
+            },
+            {
+              "label": "Write-through / TTL safety net",
+              "terms": [
+                "write-through",
+                "write-behind",
+                "ttl",
+                "expiry"
+              ]
+            },
+            {
+              "label": "Stampede protection (coalescing/lock)",
+              "terms": [
+                "stampede",
+                "coalesce",
+                "mutex",
+                "lock",
+                "singleflight"
+              ]
+            },
+            {
+              "label": "Probabilistic early expiration",
+              "terms": [
+                "probabilistic",
+                "early expiration",
+                "x-fetch"
+              ]
+            },
+            {
+              "label": "Stale-while-revalidate",
+              "terms": [
+                "stale-while-revalidate",
+                "stale",
+                "background refresh"
+              ]
+            },
+            {
+              "label": "Event-driven / versioned invalidation",
+              "terms": [
+                "invalidation",
+                "pub/sub",
+                "versioned key",
+                "purge",
+                "event"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you define SLIs, SLOs, error budgets, and distributed tracing for a critical service?",
+          "modelAnswer": "We define SLIs directly from the user's perspective—availability, latency percentiles at p95 and p99, and request success rate—and set SLO targets such as 99.9 percent over a rolling 30-day window. The error budget governs release velocity and triggers freeze policies when exhausted. Distributed tracing with OpenTelemetry context propagation lets us attribute latency to specific spans, while trace-based exemplars link metrics to slow requests.",
+          "sample": "Define SLIs from user perspective like availability and p95/p99 latency, set 99.9 percent SLO over 30 days, use error budgets to govern releases, and propagate OpenTelemetry trace context to attribute latency spans.",
+          "verifiedPoints": [
+            {
+              "label": "User-centric SLIs (availability, p95/p99)",
+              "terms": [
+                "sli",
+                "availability",
+                "p95",
+                "p99",
+                "latency",
+                "success rate"
+              ]
+            },
+            {
+              "label": "Rolling-window SLO target",
+              "terms": [
+                "slo",
+                "99.9",
+                "rolling",
+                "30-day",
+                "target"
+              ]
+            },
+            {
+              "label": "Error budget policy",
+              "terms": [
+                "error budget",
+                "freeze",
+                "release velocity",
+                "burn"
+              ]
+            },
+            {
+              "label": "OpenTelemetry / context propagation",
+              "terms": [
+                "opentelemetry",
+                "otel",
+                "context propagation",
+                "trace id"
+              ]
+            },
+            {
+              "label": "Span attribution",
+              "terms": [
+                "span",
+                "attribute",
+                "latency",
+                "breakdown"
+              ]
+            },
+            {
+              "label": "Exemplars / metrics linking",
+              "terms": [
+                "exemplar",
+                "metric",
+                "link",
+                "slow request"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "programming-dev",
+      "name": "Programming and Software Development",
+      "questions": [
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you structure testing and CI pipelines for a fast-moving service repository?",
+          "modelAnswer": "We follow a test pyramid: fast deterministic unit tests and static analysis run on every commit, followed by parallelized integration and contract tests against ephemeral dependencies in CI. We use ephemeral preview environments for end-to-end smoke tests and gate production deployment on passing checks, while tracking flaky tests and test runtime as first-class engineering metrics.",
+          "sample": "Run fast unit tests and static analysis on every commit, parallelize integration and contract tests, use ephemeral preview environments, and gate production deploys on smoke and contract tests.",
+          "verifiedPoints": [
+            {
+              "label": "Test pyramid / unit tests",
+              "terms": [
+                "test pyramid",
+                "unit test",
+                "fast",
+                "static analysis"
+              ]
+            },
+            {
+              "label": "Integration / contract tests",
+              "terms": [
+                "integration",
+                "contract",
+                "ephemeral",
+                "parallel"
+              ]
+            },
+            {
+              "label": "Preview environments / smoke tests",
+              "terms": [
+                "preview",
+                "smoke",
+                "end-to-end",
+                "e2e"
+              ]
+            },
+            {
+              "label": "CI gating before deploy",
+              "terms": [
+                "gate",
+                "ci",
+                "pipeline",
+                "deploy"
+              ]
+            },
+            {
+              "label": "Flaky test tracking",
+              "terms": [
+                "flaky",
+                "quarantine",
+                "runtime",
+                "metric"
+              ]
+            },
+            {
+              "label": "Deterministic / hermetic builds",
+              "terms": [
+                "hermetic",
+                "deterministic",
+                "isolated",
+                "reproducible"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "q": "Explain how you diagnose and optimize a memory leak or CPU bottleneck in production code.",
+          "modelAnswer": "We capture continuous or on-demand profiles—heap snapshots and CPU flame graphs—under realistic load and correlate spikes with recent deploys or traffic shifts. For memory leaks, we compare retained object sets across GC cycles to find growing references or unclosed resources; for CPU bottlenecks, flame graphs highlight hot call paths. We reproduce in a staging benchmark, fix the allocation or algorithmic complexity issue, and verify with before/after load tests.",
+          "sample": "Capture profiles and heap snapshots under realistic load, correlate traces with recent deploys, isolate allocations or hot loops, and benchmark the fix with load tests.",
+          "verifiedPoints": [
+            {
+              "label": "Profiling / heap snapshots / flame graphs",
+              "terms": [
+                "profile",
+                "heap snapshot",
+                "flame graph",
+                "pprof",
+                "profiler"
+              ]
+            },
+            {
+              "label": "Correlate with deploys / traffic",
+              "terms": [
+                "correlate",
+                "deploy",
+                "traffic",
+                "regression"
+              ]
+            },
+            {
+              "label": "GC / retained references",
+              "terms": [
+                "gc",
+                "garbage collection",
+                "retained",
+                "reference",
+                "leak"
+              ]
+            },
+            {
+              "label": "Hot call path / algorithmic complexity",
+              "terms": [
+                "hot path",
+                "complexity",
+                "hot loop",
+                "allocation"
+              ]
+            },
+            {
+              "label": "Reproduce & benchmark",
+              "terms": [
+                "benchmark",
+                "load test",
+                "reproduce",
+                "staging"
+              ]
+            },
+            {
+              "label": "Verify before/after",
+              "terms": [
+                "verify",
+                "before/after",
+                "compare",
+                "latency"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "What is the difference between concurrency and parallelism, and how do you prevent race conditions and deadlocks?",
+          "modelAnswer": "Concurrency is structuring a program to deal with multiple tasks in progress—often interleaved on limited cores—while parallelism executes tasks simultaneously on multiple cores. To prevent race conditions, we protect shared mutable state with locks, channels, or actors, prefer immutability, and order lock acquisition consistently to avoid deadlocks. We also use timeouts, lock-free structures where justified, and race detectors or stress tests.",
+          "sample": "Concurrency is dealing with multiple tasks interleaved while parallelism executes simultaneously. Protect shared state with locks or channels, prefer immutability, enforce lock ordering to prevent deadlocks, and use race detectors.",
+          "verifiedPoints": [
+            {
+              "label": "Concurrency vs parallelism distinction",
+              "terms": [
+                "interleaved",
+                "simultaneously",
+                "multiple cores",
+                "dealing with"
+              ]
+            },
+            {
+              "label": "Locks / channels / actors",
+              "terms": [
+                "lock",
+                "mutex",
+                "channel",
+                "actor",
+                "semaphore"
+              ]
+            },
+            {
+              "label": "Immutability / isolation",
+              "terms": [
+                "immutable",
+                "immutability",
+                "isolate",
+                "message passing"
+              ]
+            },
+            {
+              "label": "Lock ordering to prevent deadlocks",
+              "terms": [
+                "lock order",
+                "ordering",
+                "deadlock",
+                "hierarchy"
+              ]
+            },
+            {
+              "label": "Timeouts / lock-free",
+              "terms": [
+                "timeout",
+                "lock-free",
+                "atomic",
+                "try-lock"
+              ]
+            },
+            {
+              "label": "Race detectors / stress tests",
+              "terms": [
+                "race detector",
+                "tsan",
+                "stress test",
+                "fuzz"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you design clean, extensible APIs and apply SOLID / domain boundaries in code?",
+          "modelAnswer": "We model explicit domain boundaries and keep interfaces small and cohesive around use cases, applying dependency inversion so core logic does not depend on infrastructure details. Inputs are validated at the boundary and mapped to internal domain types. We avoid leaky abstractions, version public contracts carefully, and write characterization tests around interfaces before refactoring.",
+          "sample": "Model explicit domain boundaries, keep interfaces small and cohesive, apply dependency inversion so core logic is independent of infrastructure, validate inputs at boundaries, and version public contracts.",
+          "verifiedPoints": [
+            {
+              "label": "Small cohesive interfaces (ISP)",
+              "terms": [
+                "interface",
+                "small",
+                "cohesive",
+                "segregation",
+                "isp"
+              ]
+            },
+            {
+              "label": "Dependency inversion / boundaries",
+              "terms": [
+                "dependency inversion",
+                "boundary",
+                "port",
+                "adapter",
+                "infrastructure"
+              ]
+            },
+            {
+              "label": "Boundary validation / domain types",
+              "terms": [
+                "validate",
+                "domain type",
+                "boundary",
+                "input"
+              ]
+            },
+            {
+              "label": "Avoid leaky abstractions",
+              "terms": [
+                "leaky",
+                "abstraction",
+                "encapsulate"
+              ]
+            },
+            {
+              "label": "Contract versioning",
+              "terms": [
+                "version",
+                "contract",
+                "backward compatible",
+                "semver"
+              ]
+            },
+            {
+              "label": "Characterization / refactoring tests",
+              "terms": [
+                "characterization",
+                "test",
+                "refactor"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Advanced",
+          "q": "Explain database transaction isolation levels and how you handle deadlocks in application code.",
+          "modelAnswer": "Isolation levels range from Read Committed (avoiding dirty reads) to Repeatable Read and Serializable (preventing phantoms and write skew), trading concurrency for stricter anomalies prevention. Deadlocks occur when transactions acquire locks in conflicting orders; we minimize transaction scope, access rows in a consistent order, use optimistic concurrency with version columns where suitable, and add automatic retry with jitter on serialization or deadlock errors.",
+          "sample": "Use Read Committed up to Serializable depending on anomalies, keep transactions short, access rows in consistent order, use optimistic version columns, and retry deadlock or serialization failures with backoff.",
+          "verifiedPoints": [
+            {
+              "label": "Isolation levels & anomalies",
+              "terms": [
+                "read committed",
+                "repeatable read",
+                "serializable",
+                "phantom",
+                "write skew",
+                "dirty read"
+              ]
+            },
+            {
+              "label": "Trade-off concurrency vs strictness",
+              "terms": [
+                "trade-off",
+                "concurrency",
+                "strict",
+                "overhead"
+              ]
+            },
+            {
+              "label": "Short transactions / lock scope",
+              "terms": [
+                "short transaction",
+                "scope",
+                "minimize",
+                "lock"
+              ]
+            },
+            {
+              "label": "Consistent lock ordering",
+              "terms": [
+                "consistent order",
+                "lock order",
+                "ordering"
+              ]
+            },
+            {
+              "label": "Optimistic concurrency / versioning",
+              "terms": [
+                "optimistic",
+                "version column",
+                "cas",
+                "mvcc"
+              ]
+            },
+            {
+              "label": "Retry with backoff/jitter",
+              "terms": [
+                "retry",
+                "backoff",
+                "jitter",
+                "serialization failure",
+                "deadlock"
+              ]
+            }
+          ]
+        },
+        {
+          "difficulty": "Intermediate",
+          "q": "How do you approach profiling, benchmarking, and optimizing a critical hot path?",
+          "modelAnswer": "We start by defining a clear latency or throughput target and measuring a realistic benchmark baseline under production-like data. Using profilers and flame graphs, we identify the true dominant cost—often I/O, allocations, or N+1 queries—rather than guessing. We optimize one bottleneck at a time, re-run benchmarks to prevent regressions, and add continuous performance tests to CI.",
+          "sample": "Define latency target, measure realistic benchmark baseline, use profilers and flame graphs to find dominant cost like I/O or allocations, optimize one bottleneck at a time, and add performance regression tests in CI.",
+          "verifiedPoints": [
+            {
+              "label": "Clear target / baseline",
+              "terms": [
+                "target",
+                "baseline",
+                "benchmark",
+                "production-like"
+              ]
+            },
+            {
+              "label": "Profiler / flame graph evidence",
+              "terms": [
+                "profiler",
+                "flame graph",
+                "profile",
+                "measure"
+              ]
+            },
+            {
+              "label": "Identify I/O, allocations, N+1",
+              "terms": [
+                "i/o",
+                "allocation",
+                "n+1",
+                "query",
+                "dominant"
+              ]
+            },
+            {
+              "label": "Optimize one bottleneck at a time",
+              "terms": [
+                "one bottleneck",
+                "iterate",
+                "isolate",
+                "incremental"
+              ]
+            },
+            {
+              "label": "Re-benchmark / regression prevention",
+              "terms": [
+                "re-run",
+                "regression",
+                "compare",
+                "verify"
+              ]
+            },
+            {
+              "label": "Continuous perf tests in CI",
+              "terms": [
+                "ci",
+                "continuous",
+                "performance test",
+                "alert"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
