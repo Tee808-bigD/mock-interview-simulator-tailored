@@ -8,6 +8,7 @@ import {
   listQuestions,
   getQuestionRow,
   createSession,
+  createCustomSession,
   getSessionRow,
   listAnswers,
   upsertAnswer,
@@ -18,6 +19,9 @@ import {
   getStats,
 } from "./server/db.js";
 import { scoreAnswer, REVEAL_FEEDBACK } from "./server/scoring.js";
+import { normalizeTopics, generateCustomQuestions } from "./server/customTopics.js";
+
+const CUSTOM_TRACK_SLUG = "custom-topics";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -80,6 +84,16 @@ app.get("/api/sessions", (_req, res) => {
 app.post("/api/sessions", (req, res, next) => {
   try {
     const trackSlug = req.body?.trackSlug;
+
+    // Custom Topics track: { trackSlug: "custom-topics", customTopics: ["Kubernetes", ...] }
+    if (trackSlug === CUSTOM_TRACK_SLUG) {
+      const { topics, error } = normalizeTopics(req.body?.customTopics);
+      if (error) throw httpError(400, error);
+      const questions = generateCustomQuestions(topics);
+      const created = createCustomSession(db, topics, questions);
+      return res.status(201).json({ session: buildSession(created.id) });
+    }
+
     if (!trackSlug || !getTrack(db, trackSlug)) throw httpError(400, "Unknown trackSlug");
     const id = createSession(db, trackSlug);
     res.status(201).json({ session: buildSession(id) });

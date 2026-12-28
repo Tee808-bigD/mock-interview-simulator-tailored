@@ -37,6 +37,9 @@ Scripts:
 ## Features
 
 - 3 interview tracks, 18 rubric-verified questions.
+- Custom topics (maximum 3): add, remove or replace topics in the pre-interview screen or in the live controls bar. Duplicates and a 4th topic are rejected.
+- A "Custom Topics" track appears in the track list once at least one topic is added. The server generates 2 rubric-verified questions and model answers per topic (6 points each), covering the topic plus trade-offs, security, observability, testing, rollout, scaling and troubleshooting.
+- Changing topics during a custom interview starts a new custom session with the updated set. Custom topics are saved in `localStorage` and restored on reload.
 - Start / change track creates a new server-side session.
 - Record Answer: speaks the transcript via Web Speech API, scores it after a pause in speech.
 - Simulated voice transcript: lets the server score a sample answer (demo / no-mic fallback).
@@ -54,7 +57,7 @@ Scripts:
 | GET | `/api/tracks` | List tracks with question counts |
 | GET | `/api/tracks/:slug/questions` | Questions for a track (model answers hidden) |
 | GET | `/api/sessions` | List sessions, newest first |
-| POST | `/api/sessions` | Create a session: `{ trackSlug }` |
+| POST | `/api/sessions` | Create a session: `{ trackSlug }` or `{ trackSlug: "custom-topics", customTopics: ["Topic A", "Topic B"] }` (1-3 topics) |
 | GET | `/api/sessions/:id` | Session detail: questions, answers, scores |
 | DELETE | `/api/sessions/:id` | Delete a session |
 | POST | `/api/sessions/:id/answers` | Score an answer: `{ questionId, transcript }` or `{ questionId, simulate: true }` |
@@ -78,7 +81,8 @@ Express server (server.js)
   - serves public/ as static files
   - REST API under /api/*
         |
-        +--> server/scoring.js   scoreAnswer(question, transcript) -> score, matched/missed rubric points
+        +--> server/scoring.js     scoreAnswer(question, transcript) -> score, matched/missed rubric points
+        +--> server/customTopics.js  validates up to 3 custom topics and generates their rubric Q&A
         |
         v
 server/db.js  (node:sqlite, file: data/interview.db)
@@ -86,6 +90,8 @@ server/db.js  (node:sqlite, file: data/interview.db)
   questions  question text, difficulty, rubric keyword groups, hidden model answer, sample answer
   sessions   one row per interview run (track, status, created/finished timestamps)
   answers    one row per session + question (transcript, scores, reveal flag, timestamps)
+             (a custom-topics session gets a hidden 'custom-<uuid>' track row and its own
+              generated questions; both are removed when the session is deleted)
         ^
         |  seeded on first start from server/data/questions.json
 ```
@@ -104,6 +110,7 @@ Request flow for one answer:
 server.js                      Express API + static hosting
 server/db.js                   SQLite schema, seeding, queries
 server/scoring.js              Rubric scoring logic
+server/customTopics.js         Custom topics validation + generated rubric Q&A
 server/data/questions.json     Question bank (extracted from the original HTML)
 public/index.html              Page layout
 public/styles.css              Styles

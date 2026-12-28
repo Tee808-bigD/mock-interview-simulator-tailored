@@ -10,7 +10,7 @@
 <body>
 
   <div class="page-header">
-    Interactive mock interview simulator for <strong>Software Engineering Expertise</strong>, <strong>Domain, Systems and Recent Practice</strong>, and <strong>Programming and Software Development</strong>. It asks questions aloud, listens to your spoken answers, scores them on the server against a verified rubric, and lets you reveal <strong>verified model answers</strong> whenever you don't know.
+    Interactive mock interview simulator for <strong>Software Engineering Expertise</strong>, <strong>Domain, Systems and Recent Practice</strong>, and <strong>Programming and Software Development</strong>. You can also <strong>add up to 3 custom topics</strong>. It asks questions aloud, listens to your spoken answers, scores them on the server against a verified rubric, and lets you reveal <strong>verified model answers</strong> whenever you don't know.
   </div>
 
   <div class="app-shell">
@@ -109,6 +109,22 @@
 
     <!-- Controls & Feedback Panel -->
     <div class="controls-area">
+      <!-- Custom Topics Manager (Max 3) -->
+      <div class="custom-topics-bar">
+        <div class="custom-topics-header">
+          <div class="custom-topics-title">
+            <span>Custom Topics</span>
+            <span id="customTopicCounter" class="counter-pill">0 / 3</span>
+          </div>
+          <span class="topic-hint">Add up to 3 topics (e.g., Kubernetes, GraphQL, React Performance, SQL Tuning) to generate verified Q&amp;A.</span>
+        </div>
+        <div class="custom-input-row">
+          <input type="text" id="customTopicInput" class="text-input" placeholder="Enter a custom topic..." maxlength="48" />
+          <button id="addCustomTopicBtn" class="btn-add-topic" type="button">+ Add Topic</button>
+        </div>
+        <div id="customTopicsList" class="custom-chips"></div>
+      </div>
+
       <div class="track-row">
         <div class="track-select-wrap">
           <label class="small-label" for="trackSelect">Interview Track</label>
@@ -201,7 +217,16 @@
         <div class="pre-topic-pill">Software Engineering Expertise</div>
         <div class="pre-topic-pill">Domain, Systems and Recent Practice</div>
         <div class="pre-topic-pill">Programming and Software Development</div>
-        <div class="pre-custom-note">• &nbsp;Custom questions defined for the job &amp; rubric-verified model answers</div>
+        <div class="pre-custom-note">• &nbsp;Custom questions defined for the job &amp; up to 3 custom topics</div>
+      </div>
+
+      <div class="pre-custom-box">
+        <div class="pre-custom-title">Add up to 3 Custom Topics (optional)</div>
+        <div class="pre-custom-input-row">
+          <input type="text" id="preCustomTopicInput" placeholder="e.g., Kubernetes, React, SQL, Distributed Caching..." maxlength="48" />
+          <button id="preAddCustomTopicBtn" class="btn-add-topic" type="button">+ Add</button>
+        </div>
+        <div id="preCustomTopicsList" class="pre-custom-chips"></div>
       </div>
 
       <div class="pre-actions">

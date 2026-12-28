@@ -2,9 +2,15 @@
   "use strict";
 
   const STORAGE_KEY = "mockInterview.sessionId";
+  const CUSTOM_TOPICS_KEY = "mockInterview.customTopics";
   const QUESTION_TIME_SECONDS = 50;
+  const MAX_CUSTOM_TOPICS = 3;
+  const MAX_TOPIC_LENGTH = 48;
+  const CUSTOM_TRACK_SLUG = "custom-topics";
 
   const state = {
+    baseTracks: [],
+    customTopics: [],
     session: null,
     questionIndex: 0,
     isRecording: false,
@@ -61,6 +67,13 @@
   const historyModalBody = $("historyModalBody");
   const historyModalClose = $("historyModalClose");
   const toastEl = $("toast");
+  const customTopicInput = $("customTopicInput");
+  const addCustomTopicBtn = $("addCustomTopicBtn");
+  const customTopicsList = $("customTopicsList");
+  const customTopicCounter = $("customTopicCounter");
+  const preCustomTopicInput = $("preCustomTopicInput");
+  const preAddCustomTopicBtn = $("preAddCustomTopicBtn");
+  const preCustomTopicsList = $("preCustomTopicsList");
 
   // ---------- Helpers ----------
   const esc = (value) =>
@@ -319,6 +332,123 @@
     };
   }
 
+  // ---------- Custom topics (max 3) ----------
+  function saveCustomTopics() {
+    try {
+      localStorage.setItem(CUSTOM_TOPICS_KEY, JSON.stringify(state.customTopics));
+    } catch {
+      /* storage unavailable */
+    }
+  }
+
+  function loadCustomTopics() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_TOPICS_KEY) || "[]");
+      if (Array.isArray(raw)) {
+        state.customTopics = raw
+          .filter((t) => typeof t === "string" && t.trim())
+          .slice(0, MAX_CUSTOM_TOPICS);
+      }
+    } catch {
+      state.customTopics = [];
+    }
+  }
+
+  function renderCustomTopicsUi() {
+    const full = state.customTopics.length >= MAX_CUSTOM_TOPICS;
+    customTopicCounter.textContent = `${state.customTopics.length} / ${MAX_CUSTOM_TOPICS}`;
+    addCustomTopicBtn.disabled = full;
+    preAddCustomTopicBtn.disabled = full;
+
+    const chip = (cls, topic, idx) =>
+      `<span class="${cls}"><span>${esc(topic)}</span>` +
+      `<button type="button" data-remove-topic="${idx}" title="Remove topic">×</button></span>`;
+
+    customTopicsList.innerHTML = state.customTopics
+      .map((topic, idx) => chip("topic-chip", topic, idx))
+      .join("");
+    preCustomTopicsList.innerHTML = state.customTopics
+      .map((topic, idx) => chip("pre-custom-chip", topic, idx))
+      .join("");
+
+    renderCustomTrackOption();
+  }
+
+  // The "Custom Topics" track option appears only while at least one topic is added.
+  function renderCustomTrackOption() {
+    let option = trackSelect.querySelector(`option[value="${CUSTOM_TRACK_SLUG}"]`);
+    if (state.customTopics.length > 0) {
+      if (!option) {
+        option = document.createElement("option");
+        option.value = CUSTOM_TRACK_SLUG;
+        trackSelect.appendChild(option);
+      }
+      option.textContent = `Custom Topics (${state.customTopics.length}/${MAX_CUSTOM_TOPICS}): ${state.customTopics.join(", ")}`;
+    } else if (option) {
+      if (trackSelect.value === CUSTOM_TRACK_SLUG) {
+        trackSelect.value = state.baseTracks[0]?.slug || "software-engineering";
+      }
+      option.remove();
+    }
+  }
+
+  function isCustomSession() {
+    return Boolean(state.session?.trackSlug?.startsWith("custom-"));
+  }
+
+  async function addCustomTopic(raw) {
+    const topic = String(raw || "").trim().replace(/\s+/g, " ");
+    if (!topic) return false;
+    if (topic.length > MAX_TOPIC_LENGTH) {
+      toast(`Topic is too long. Use ${MAX_TOPIC_LENGTH} characters or fewer.`);
+      return false;
+    }
+    if (state.customTopics.length >= MAX_CUSTOM_TOPICS) {
+      toast("You can add a maximum of 3 custom topics. Remove one first.");
+      return false;
+    }
+    if (state.customTopics.some((t) => t.toLowerCase() === topic.toLowerCase())) {
+      toast("That custom topic is already added.");
+      return false;
+    }
+    state.customTopics.push(topic);
+    saveCustomTopics();
+    renderCustomTopicsUi();
+    await syncCustomSession();
+    return true;
+  }
+
+  async function removeCustomTopic(index) {
+    state.customTopics.splice(index, 1);
+    saveCustomTopics();
+    renderCustomTopicsUi();
+    await syncCustomSession();
+  }
+
+  // Custom questions live on the server per session, so a topic change during a
+  // custom interview starts a fresh session with the new topic set.
+  async function syncCustomSession() {
+    if (!state.session || !isCustomSession()) return;
+    if (state.isRecording) stopRecording(false);
+    clearTimeout(state.submitTimer);
+    try {
+      if (state.customTopics.length === 0) {
+        const fallback = state.baseTracks[0]?.slug || "software-engineering";
+        trackSelect.value = fallback;
+        await createSession(fallback);
+        loadQuestion(0, true);
+        toast("No custom topics left. Switched back to the default track.");
+      } else {
+        trackSelect.value = CUSTOM_TRACK_SLUG;
+        await createSession(CUSTOM_TRACK_SLUG);
+        loadQuestion(0, true);
+        toast("Started a new Custom Topics interview with the updated topics.");
+      }
+    } catch (err) {
+      toast(`Could not update the custom interview: ${err.message}`);
+    }
+  }
+
   // ---------- API actions ----------
   async function submitAnswer({ transcript, simulate = false }) {
     const question = getCurrentQuestion();
@@ -387,9 +517,11 @@
   }
 
   async function createSession(trackSlug) {
+    const body = { trackSlug };
+    if (trackSlug === CUSTOM_TRACK_SLUG) body.customTopics = [...state.customTopics];
     const data = await api("/api/sessions", {
       method: "POST",
-      body: { trackSlug },
+      body,
     });
     state.session = data.session;
     state.questionIndex = 0;
@@ -632,6 +764,11 @@
 
   // ---------- Event listeners ----------
   startInterviewBtn.addEventListener("click", async () => {
+    if (trackSelect.value === CUSTOM_TRACK_SLUG && state.customTopics.length === 0) {
+      toast("Add at least one custom topic first (maximum 3).");
+      trackSelect.value = state.baseTracks[0]?.slug || "software-engineering";
+      return;
+    }
     startInterviewBtn.disabled = true;
     startInterviewBtn.textContent = "Starting…";
     try {
@@ -702,6 +839,11 @@
   });
 
   trackSelect.addEventListener("change", async () => {
+    if (trackSelect.value === CUSTOM_TRACK_SLUG && state.customTopics.length === 0) {
+      toast("Add at least one custom topic first (maximum 3).");
+      trackSelect.value = state.baseTracks[0]?.slug || "software-engineering";
+      return;
+    }
     if (!state.session) return;
     if (state.isRecording) stopRecording(false);
     clearTimeout(state.submitTimer);
@@ -713,6 +855,32 @@
       toast(`Could not switch track: ${err.message}`);
     }
   });
+
+  // Custom topic inputs: pre-interview screen + live controls bar
+  addCustomTopicBtn.addEventListener("click", async () => {
+    if (await addCustomTopic(customTopicInput.value)) customTopicInput.value = "";
+  });
+  customTopicInput.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (await addCustomTopic(customTopicInput.value)) customTopicInput.value = "";
+    }
+  });
+  preAddCustomTopicBtn.addEventListener("click", async () => {
+    if (await addCustomTopic(preCustomTopicInput.value)) preCustomTopicInput.value = "";
+  });
+  preCustomTopicInput.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (await addCustomTopic(preCustomTopicInput.value)) preCustomTopicInput.value = "";
+    }
+  });
+  for (const list of [customTopicsList, preCustomTopicsList]) {
+    list.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-topic]");
+      if (btn) removeCustomTopic(Number(btn.dataset.removeTopic));
+    });
+  }
 
   webcamToggle.addEventListener("change", (e) => {
     if (e.target.checked) enableWebcam();
@@ -796,6 +964,7 @@
     // Populate tracks from the API.
     try {
       const { tracks } = await api("/api/tracks");
+      state.baseTracks = tracks;
       if (tracks.length) {
         trackSelect.innerHTML = tracks
           .map((t) => `<option value="${esc(t.slug)}">${esc(t.name)}</option>`)
@@ -804,6 +973,9 @@
     } catch {
       toast("Could not load interview tracks from the server.");
     }
+
+    // Restore saved custom topics and show the Custom Topics track option.
+    loadCustomTopics();
 
     // Resume an unfinished session after a page reload.
     let savedId = null;
@@ -817,7 +989,21 @@
         const { session } = await api(`/api/sessions/${savedId}`);
         if (session && !session.finishedAt) {
           state.session = session;
-          trackSelect.value = session.trackSlug;
+          if (session.trackSlug.startsWith("custom-") && state.customTopics.length === 0) {
+            const prefix = "Custom Topics: ";
+            if (session.trackName?.startsWith(prefix)) {
+              state.customTopics = session.trackName
+                .slice(prefix.length)
+                .split(", ")
+                .filter(Boolean)
+                .slice(0, MAX_CUSTOM_TOPICS);
+              saveCustomTopics();
+            }
+          }
+          renderCustomTopicsUi();
+          trackSelect.value = session.trackSlug.startsWith("custom-")
+            ? CUSTOM_TRACK_SLUG
+            : session.trackSlug;
           preOverlay.classList.add("hidden");
           const firstUnanswered = session.questions.findIndex(
             (q) => !session.answers.some((a) => a.questionId === q.id)
@@ -837,5 +1023,6 @@
     }
   }
 
-  init();
-})();
+      renderCustomTopicsUi();
+    init();
+  })();

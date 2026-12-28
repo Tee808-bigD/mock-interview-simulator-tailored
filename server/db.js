@@ -1,4 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -106,11 +107,14 @@ function seed(db) {
 
 // ---------- query helpers ----------
 
+export const CUSTOM_TRACK_PREFIX = "custom-";
+
 export function listTracks(db) {
   return db
     .prepare(
       `SELECT t.slug, t.name, COUNT(q.id) AS questionCount
        FROM tracks t LEFT JOIN questions q ON q.track_slug = t.slug
+       WHERE t.slug NOT LIKE '${CUSTOM_TRACK_PREFIX}%'
        GROUP BY t.slug ORDER BY t.position`
     )
     .all();
@@ -147,6 +151,42 @@ export function createSession(db, trackSlug) {
     .prepare("INSERT INTO sessions (track_slug, created_at) VALUES (?, ?)")
     .run(trackSlug, new Date().toISOString());
   return Number(res.lastInsertRowid);
+}
+
+// Create a session for custom topics. Each session gets its own hidden track
+// (`custom-<uuid>`) so generated questions and history stay tied to that session.
+export function createCustomSession(db, topics, questions) {
+  const slug = `${CUSTOM_TRACK_PREFIX}${randomUUID()}`;
+  const name = `Custom Topics: ${topics.join(", ")}`;
+
+  db.exec("BEGIN");
+  try {
+    db.prepare("INSERT INTO tracks (slug, name, position) VALUES (?, ?, 100)").run(slug, name);
+    const sessionRes = db
+      .prepare("INSERT INTO sessions (track_slug, created_at) VALUES (?, ?)")
+      .run(slug, new Date().toISOString());
+
+    const insertQuestion = db.prepare(`
+      INSERT INTO questions (track_slug, position, difficulty, question, model_answer, sample, verified_points)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `);
+    questions.forEach((q, qi) => {
+      insertQuestion.run(
+        slug,
+        qi,
+        q.difficulty || "Custom Topic",
+        q.question,
+        q.modelAnswer,
+        q.sample,
+        JSON.stringify(q.verifiedPoints || [])
+      );
+    });
+    db.exec("COMMIT");
+    return { id: Number(sessionRes.lastInsertRowid), trackSlug: slug, trackName: name };
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
 }
 
 export function getSessionRow(db, id) {
@@ -248,7 +288,13 @@ export function finishSession(db, sessionId) {
 }
 
 export function deleteSession(db, sessionId) {
+  const row = getSessionRow(db, sessionId);
   db.prepare("DELETE FROM sessions WHERE id = ?").run(sessionId);
+  // Custom sessions own a hidden track and its generated questions. Remove them too.
+  if (row && row.track_slug.startsWith(CUSTOM_TRACK_PREFIX)) {
+    db.prepare("DELETE FROM questions WHERE track_slug = ?").run(row.track_slug);
+    db.prepare("DELETE FROM tracks WHERE slug = ?").run(row.track_slug);
+  }
 }
 
 export function listSessions(db, limit = 50) {

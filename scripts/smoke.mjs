@@ -106,5 +106,71 @@ check("unknown session returns 404", badSession.status === 404);
 const deleted = await json(`/api/sessions/${session.id}`, { method: "DELETE" });
 check("DELETE /api/sessions/:id removes session", deleted.status === 204);
 
+// Custom topics (max 3)
+const custom = await json("/api/sessions", {
+  method: "POST",
+  body: { trackSlug: "custom-topics", customTopics: ["Kubernetes", "GraphQL"] },
+});
+check("custom session creates 2 questions per topic", custom.status === 201 && custom.data.session.questions.length === 4);
+const cs = custom.data.session;
+check(
+  "custom questions mention the topics",
+  cs.questions[0].question.includes("Kubernetes") && cs.questions[2].question.includes("GraphQL")
+);
+check("custom model answer stays hidden", !("modelAnswer" in cs.questions[0]));
+check("custom track name lists topics", cs.trackName === "Custom Topics: Kubernetes, GraphQL");
+
+const customScored = await json(`/api/sessions/${cs.id}/answers`, {
+  method: "POST",
+  body: { questionId: cs.questions[0].id, simulate: true },
+});
+check(
+  "custom simulated answer is scored",
+  customScored.status === 201 && customScored.data.answer.overall > 70
+);
+const customRevealed = await json(`/api/sessions/${cs.id}/reveal`, {
+  method: "POST",
+  body: { questionId: cs.questions[1].id },
+});
+check(
+  "custom reveal returns model answer + rubric",
+  customRevealed.status === 200 &&
+    customRevealed.data.revealed.modelAnswer.includes("Kubernetes") &&
+    customRevealed.data.revealed.verifiedPoints.length === 6
+);
+
+const customHistory = await json("/api/sessions");
+check(
+  "history shows the custom session",
+  customHistory.data.sessions.some((s) => s.id === cs.id && s.trackName.startsWith("Custom Topics:"))
+);
+const tracksAfter = await json("/api/tracks");
+check("custom sessions do not leak into /api/tracks", tracksAfter.data.tracks.length === 3);
+
+const tooMany = await json("/api/sessions", {
+  method: "POST",
+  body: { trackSlug: "custom-topics", customTopics: ["A", "B", "C", "D"] },
+});
+check("more than 3 custom topics returns 400", tooMany.status === 400);
+const noTopics = await json("/api/sessions", {
+  method: "POST",
+  body: { trackSlug: "custom-topics", customTopics: [] },
+});
+check("no custom topics returns 400", noTopics.status === 400);
+const dupTopics = await json("/api/sessions", {
+  method: "POST",
+  body: { trackSlug: "custom-topics", customTopics: ["React", " react "] },
+});
+check(
+  "duplicate custom topics are merged",
+  dupTopics.status === 201 && dupTopics.data.session.questions.length === 2
+);
+
+// Delete custom sessions + check hidden track cleanup
+await json(`/api/sessions/${cs.id}`, { method: "DELETE" });
+await json(`/api/sessions/${dupTopics.data.session.id}`, { method: "DELETE" });
+const customGone = await json(`/api/sessions/${cs.id}`);
+check("DELETE removes the custom session", customGone.status === 404);
+
 console.log(failures ? `\n${failures} check(s) failed.` : "\nAll checks passed.");
 process.exit(failures ? 1 : 0);
