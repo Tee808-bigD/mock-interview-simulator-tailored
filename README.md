@@ -28,6 +28,32 @@ Environment variables:
 | `PORT` | `3000` | HTTP port |
 | `DB_PATH` | `data/interview.db` | SQLite database file |
 
+## Run with Docker
+
+The project includes a `Dockerfile` and a `docker-compose.yml`. You need Docker Desktop or Docker Engine with Compose.
+
+```bash
+docker compose up -d --build
+```
+
+Open http://localhost:3000. The SQLite database is kept in a named volume (`interview-data`) at `/app/data/interview.db`, so your sessions survive container restarts and rebuilds. To use another host port, set `PORT` before starting, for example `PORT=8080 docker compose up -d`.
+
+Useful commands:
+
+- `docker compose logs -f` — show server logs.
+- `docker compose restart` — restart the app (data is kept).
+- `docker compose down` — stop and remove the container (data is kept).
+- `docker compose down -v` — stop and also delete the data volume.
+
+The container runs as the non-root `node` user and has a health check on `/api/health`.
+
+Without Compose:
+
+```bash
+docker build -t mock-interview-simulator .
+docker run -d -p 3000:3000 -v interview-data:/app/data --name mock-interview-simulator mock-interview-simulator
+```
+
 Scripts:
 
 - `npm run dev` — start with file watch.
@@ -122,6 +148,9 @@ scripts/extract-questions.mjs  Rebuilds questions.json from the original HTML fi
 scripts/seed.mjs               Create/seed the database
 scripts/smoke.mjs              API smoke test
 package.json                   Scripts and the single dependency (express)
+Dockerfile                     Container image (node:24-alpine, non-root, health check)
+docker-compose.yml             One-command run with a persistent data volume
+.dockerignore                  Files left out of the build context
 data/                          SQLite database (gitignored, created at runtime)
 ```
 

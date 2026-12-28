@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: mock-interview-simulator:latest
+    container_name: mock-interview-simulator
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DB_PATH: /app/data/interview.db
+    volumes:
+      - interview-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  interview-data:
