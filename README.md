@@ -62,18 +62,58 @@ Scripts:
 | POST | `/api/sessions/:id/finish` | Mark the session finished |
 | GET | `/api/stats` | Aggregate stats (sessions, averages, best score, answers) |
 
+## System structure
+
+```
+Browser (public/)
+  index.html   page layout: interviewer panel, candidate panel, scores, controls, modals
+  styles.css   dark theme
+  app.js       UI logic, Web Speech API (speech synthesis + recognition), webcam preview,
+               timer, API calls, localStorage session resume
+  favicon.svg  tab icon
+        |
+        |  HTTP (JSON REST + static files)
+        v
+Express server (server.js)
+  - serves public/ as static files
+  - REST API under /api/*
+        |
+        +--> server/scoring.js   scoreAnswer(question, transcript) -> score, matched/missed rubric points
+        |
+        v
+server/db.js  (node:sqlite, file: data/interview.db)
+  tracks     interview tracks (slug, title)
+  questions  question text, difficulty, rubric keyword groups, hidden model answer, sample answer
+  sessions   one row per interview run (track, status, created/finished timestamps)
+  answers    one row per session + question (transcript, scores, reveal flag, timestamps)
+        ^
+        |  seeded on first start from server/data/questions.json
+```
+
+Request flow for one answer:
+
+1. `app.js` sends the transcript to `POST /api/sessions/:id/answers`.
+2. `server.js` loads the question from SQLite and calls `scoreAnswer`.
+3. The score and matched/missed rubric points are saved in `answers` and returned to the browser.
+4. The model answer stays in the database until `POST /api/sessions/:id/reveal` is called.
+5. `GET /api/sessions` and `/api/stats` read aggregates for the History and Results views.
+
 ## Project structure
 
 ```
-server.js                  Express API + static hosting
-server/db.js               SQLite schema, seeding, queries
-server/scoring.js          Rubric scoring logic
-server/data/questions.json Question bank (extracted from the original HTML)
-public/                    Frontend (index.html, styles.css, app.js)
+server.js                      Express API + static hosting
+server/db.js                   SQLite schema, seeding, queries
+server/scoring.js              Rubric scoring logic
+server/data/questions.json     Question bank (extracted from the original HTML)
+public/index.html              Page layout
+public/styles.css              Styles
+public/app.js                  Frontend logic and API client
+public/favicon.svg             Browser tab icon
 scripts/extract-questions.mjs  Rebuilds questions.json from the original HTML file
-scripts/seed.mjs           Create/seed the database
-scripts/smoke.mjs          API smoke test
-data/                      SQLite database (gitignored, created at runtime)
+scripts/seed.mjs               Create/seed the database
+scripts/smoke.mjs              API smoke test
+package.json                   Scripts and the single dependency (express)
+data/                          SQLite database (gitignored, created at runtime)
 ```
 
 To re-import the question bank from the original HTML file:
