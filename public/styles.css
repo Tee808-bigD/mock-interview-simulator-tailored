@@ -24,16 +24,44 @@
 }
 
 body {
-  background: radial-gradient(circle at top, #162033 0%, #080c15 72%);
+  background: #071018;
   color: var(--text-main);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 18px 16px 44px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Optional photo backdrop behind canvas */
+#beachPhoto {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Procedural beach canvas above photo, behind glass UI */
+#beachCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .page-header {
+  position: relative;
+  z-index: 2;
   max-width: 1060px;
   width: 100%;
   font-size: 1.12rem;
@@ -42,6 +70,13 @@ body {
   margin-bottom: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
+  background: rgba(8, 15, 22, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(45, 212, 191, 0.18);
+  border-radius: 12px;
+  padding: 13px 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .page-header strong {
@@ -52,12 +87,109 @@ body {
 .app-shell {
   max-width: 1060px;
   width: 100%;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-color);
+  background: rgba(8, 15, 22, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(45, 212, 191, 0.2);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   position: relative;
+  z-index: 2;
+}
+
+/* Photo Backdrop Floating Panel */
+.photo-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(8, 15, 22, 0.88);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  font-size: 1.2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+.photo-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 74px;
+  z-index: 60;
+  width: min(340px, calc(100vw - 36px));
+  background: rgba(8, 16, 24, 0.95);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 14px;
+  padding: 14px;
+  backdrop-filter: blur(12px);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65);
+}
+
+.photo-panel.open {
+  display: flex;
+}
+
+.photo-panel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5eead4;
+}
+
+.photo-panel input[type="text"] {
+  width: 100%;
+  background: rgba(14, 24, 34, 0.95);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  color: #eef7f5;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.photo-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-btn {
+  flex: 1;
+  background: rgba(20, 40, 55, 0.9);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #c8f5ec;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.mini-btn:hover {
+  background: rgba(30, 60, 80, 0.95);
+}
+
+.mini-btn.primary {
+  background: #0d9488;
+  border-color: #2dd4bf;
+  color: #fff;
+}
+
+.photo-note {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #8fa8bd;
 }
 
 /* Top bar with progress */

@@ -9,6 +9,11 @@
 </head>
 <body>
 
+  <!-- Optional photorealistic beach photo backdrop -->
+  <img id="beachPhoto" alt="" aria-hidden="true" />
+  <!-- Procedural sandy beach canvas sits above photo, behind glass UI -->
+  <canvas id="beachCanvas" aria-hidden="true"></canvas>
+
   <div class="page-header">
     Interactive mock interview simulator for <strong>Software Engineering Expertise</strong>, <strong>Domain, Systems and Recent Practice</strong>, and <strong>Programming and Software Development</strong>. You can also <strong>add up to 3 custom topics</strong>. It asks questions aloud, listens to your spoken answers, scores them on the server against a verified rubric, and lets you reveal <strong>verified model answers</strong> whenever you don't know.
   </div>
@@ -257,8 +262,25 @@
     </div>
   </div>
 
+  <!-- Photo Backdrop Panel -->
+  <div class="photo-fab" id="photoFab" title="Nano Banana Photo Backdrop">📷</div>
+  <div class="photo-panel" id="photoPanel">
+    <div class="photo-panel-title">Nano Banana Photo Backdrop</div>
+    <input type="text" id="photoUrlInput" placeholder="Paste realistic beach image URL..." />
+    <div class="photo-row">
+      <button class="mini-btn primary" id="applyPhotoUrlBtn" type="button">Apply URL</button>
+      <label class="mini-btn" for="photoFileInput">Upload Image</label>
+      <input type="file" id="photoFileInput" accept="image/*" hidden />
+      <button class="mini-btn" id="clearPhotoBtn" type="button">Clear</button>
+    </div>
+    <div class="photo-note">
+      Optional: load a photorealistic beach photo generated with Nano Banana. Animated sun motes, light leaks, and shimmering waves overlay on top.
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status"></div>
 
+  <script src="/beachBackdrop.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

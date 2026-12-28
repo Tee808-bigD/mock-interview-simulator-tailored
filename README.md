@@ -73,6 +73,7 @@ Browser (public/)
   styles.css   dark theme
   app.js       UI logic, Web Speech API (speech synthesis + recognition), webcam preview,
                timer, API calls, localStorage session resume
+  beachBackdrop.js  animated beach canvas backdrop + optional photo backdrop panel
   favicon.svg  tab icon
         |
         |  HTTP (JSON REST + static files)
@@ -115,6 +116,7 @@ server/data/questions.json     Question bank (extracted from the original HTML)
 public/index.html              Page layout
 public/styles.css              Styles
 public/app.js                  Frontend logic and API client
+public/beachBackdrop.js        Beach canvas backdrop + photo backdrop panel
 public/favicon.svg             Browser tab icon
 scripts/extract-questions.mjs  Rebuilds questions.json from the original HTML file
 scripts/seed.mjs               Create/seed the database
