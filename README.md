@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. To use port 4000: `PORT=4000 npm start`, then open http://localhost:4000.
 
 Environment variables:
 
@@ -36,7 +36,7 @@ The project includes a `Dockerfile` and a `docker-compose.yml`. You need Docker 
 docker compose up -d --build
 ```
 
-Open http://localhost:3000. The SQLite database is kept in a named volume (`interview-data`) at `/app/data/interview.db`, so your sessions survive container restarts and rebuilds. To use another host port, set `PORT` before starting, for example `PORT=8080 docker compose up -d`.
+Open http://localhost:3001. The SQLite database is kept in a named volume (`interview-data`) at `/app/data/interview.db`, so your sessions survive container restarts and rebuilds. The container always listens on port 3000 internally; Compose maps host port 3001 to it by default. To use another host port, set `PORT` before starting, for example `PORT=8080 docker compose up -d`, then open http://localhost:8080.
 
 Useful commands:
 

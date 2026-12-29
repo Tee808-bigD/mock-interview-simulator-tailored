@@ -11,7 +11,8 @@ WORKDIR /app
 
 # Install only production dependencies from the lockfile.
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # App code and static frontend.
 COPY server.js ./
