@@ -19,13 +19,13 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000. To use port 4000: `PORT=4000 npm start`, then open http://localhost:4000.
+Open http://localhost:4000. To use port 4000: `PORT=4000 npm start`, then open http://localhost:4000.
 
 Environment variables:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `3000` | HTTP port |
+| `PORT` | `4000` | HTTP port |
 | `DB_PATH` | `data/interview.db` | SQLite database file |
 
 ## Run with Docker
@@ -36,7 +36,7 @@ The project includes a `Dockerfile` and a `docker-compose.yml`. You need Docker 
 docker compose up -d --build
 ```
 
-Open http://localhost:3001. The SQLite database is kept in a named volume (`interview-data`) at `/app/data/interview.db`, so your sessions survive container restarts and rebuilds. The container always listens on port 3000 internally; Compose maps host port 3001 to it by default. To use another host port, set `PORT` before starting, for example `PORT=8080 docker compose up -d`, then open http://localhost:8080.
+Open http://localhost:3001. The SQLite database is kept in a named volume (`interview-data`) at `/app/data/interview.db`, so your sessions survive container restarts and rebuilds. The container always listens on port 4000 internally; Compose maps host port 3001 to it by default. To use another host port, set `PORT` before starting, for example `PORT=8080 docker compose up -d`, then open http://localhost:8080.
 
 Useful commands:
 
@@ -58,7 +58,7 @@ Scripts:
 
 - `npm run dev` — start with file watch.
 - `npm run seed` — create the database and load the question bank.
-- `npm run smoke` — run API checks against a running server (default `http://localhost:3000`, override with `BASE_URL`).
+- `npm run smoke` — run API checks against a running server (default `http://localhost:4000`, override with `BASE_URL`).
 
 ## Features
 
