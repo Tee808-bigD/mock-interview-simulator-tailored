@@ -24,7 +24,7 @@ import { normalizeTopics, generateCustomQuestions } from "./server/customTopics.
 const CUSTOM_TRACK_SLUG = "custom-topics";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 4000;
 
 const db = openDb();
 const app = express();
